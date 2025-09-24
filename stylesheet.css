@@ -1,0 +1,160 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Animated gradient background */
+body {
+  position: relative;   /* allows ::before to align properly */
+  min-height: 100vh;    /* ensures full screen */
+  margin: 0;
+  padding: 0;
+
+  /* Background gradient animation */
+  background: linear-gradient(270deg, #D0A060, #c67b3eb0, #c8934ede, #bf996bb7);
+background-size: 800% 800%; 
+animation: gradientBG 20s ease infinite;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;   /* stays fixed, covers full page */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("img1.jpeg") no-repeat center center;
+  background-size: cover;  /* ensures full coverage */
+  opacity: 0.25;
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+
+
+/* ---------- TEXT STYLES ---------- */
+.main h1 {
+  color: #7B3F00;
+  text-align: center;
+  margin: 120px auto 20px;
+  width: 80%;
+  font-size: 70px;
+}
+
+.main #one {
+  color: #7a4124de;
+  text-align: center;
+  margin: 50px auto;
+  width: 80%;
+  font-size: 50px;
+  font-weight: 900;
+}
+
+.main #two {
+  color: #7a4124de;
+  text-align: center;
+  margin: 10px auto;
+  width: 80%;
+  font-size: 30px;
+  font-weight: 1000;
+}
+
+/* ---------- COUNTDOWN STYLES ---------- */
+.timer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;   /* allows wrap on small screens */
+  gap: 30px;
+  padding-top: 40px;
+}
+
+.time {
+  background: linear-gradient(145deg, #cf9574be, #7a4124ba);
+  color: #FDF1E2;
+  padding: 20px;
+  border-radius: 15px;
+  min-width: 90px;
+  font-size: 30px;
+  font-weight: 900;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.time:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+}
+
+.label {
+  margin-top: 8px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #FDF1E2;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.bottom-text {
+  text-align: center;
+  margin: 20px auto;
+  width: 80%;
+  font-size: 60px;
+  font-weight: bold;
+  color: #7B3F00;
+}
+
+/* ---------- RESPONSIVENESS ---------- */
+
+/* Tablets */
+@media (max-width: 992px) {
+  .main h1 {
+    font-size: 50px;
+  }
+  .main #one {
+    font-size: 36px;
+  }
+  .main #two {
+    font-size: 24px;
+  }
+  .bottom-text {
+    font-size: 40px;
+  }
+  .time {
+    min-width: 70px;
+    font-size: 24px;
+    padding: 15px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .main h1 {
+    font-size: 36px;
+    margin-top: 60px;
+  }
+  .main #one {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .main #two {
+    font-size: 18px;
+  }
+  .timer {
+    gap: 15px;
+    padding-top: 20px;
+  }
+  .time {
+    min-width: 60px;
+    font-size: 20px;
+    padding: 12px;
+  }
+  .label {
+    font-size: 14px;
+  }
+  .bottom-text {
+    font-size: 28px;
+    margin-top: 15px;
+  }
+}
